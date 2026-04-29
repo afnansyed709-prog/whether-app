@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>WeatherPro - Professional Weather App</title>
+    <link rel="manifest" href="manifest.json">
+    <link rel="icon" type="image/png" href="icons/icon-192.png">
+    <meta name="theme-color" content="#2196F3">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div class="app-container" id="appContainer">
+        <!-- Header -->
+        <header class="header">
+            <div class="header-content">
+                <h1 class="app-title">
+                    <span class="weather-icon">🌤️</span>
+                    WeatherPro
+                </h1>
+                <div class="header-controls">
+                    <button class="theme-toggle" id="themeToggle" aria-label="Toggle theme">
+                        <span class="theme-icon">🌙</span>
+                    </button>
+                    <button class="location-btn" id="locationBtn" aria-label="Get current location">
+                        📍
+                    </button>
+                </div>
+            </div>
+        </header>
+
+        <!-- Search Section -->
+        <section class="search-section">
+            <div class="search-container">
+                <div class="search-box">
+                    <input 
+                        type="text" 
+                        id="searchInput" 
+                        placeholder="Search city..." 
+                        autocomplete="off"
+                    >
+                    <button class="search-btn" id="searchBtn">
+                        <svg viewBox="0 0 24 24" fill="currentColor">
+                            <path d="M15.5 14h-.79l-.28-.27A6.471 6.471 0 0 0 16 9.5 6.5 6.5 0 1 0 9.5 16c1.61 0 3.09-.59 4.23-1.57l.27.28v.79l5 4.99L20.49 19l-4.99-5zm-6 0C7.01 14 5 11.99 5 9.5S7.01 5 9.5 5 14 7.01 14 9.5 11.99 14 9.5 14z"/>
+                        </svg>
+                    </button>
+                </div>
+            </div>
+        </section>
+
+        <!-- Main Weather Display -->
+        <main class="main-content">
+            <!-- Loading State -->
+            <div class="loading-screen" id="loadingScreen">
+                <div class="loading-spinner"></div>
+                <p class="loading-text">Fetching weather data...</p>
+            </div>
+
+            <!-- Error State -->
+            <div class="error-screen" id="errorScreen">
+                <div class="error-icon">🌤️</div>
+                <h2 class="error-title">Weather data not available</h2>
+                <p class="error-message" id="errorMessage">Please try searching for a different location.</p>
+                <button class="retry-btn" id="retryBtn">Try Again</button>
+            </div>
+
+            <!-- Current Weather -->
+            <section class="current-weather" id="currentWeather">
+                <div class="location-info">
+                    <h2 class="city-name" id="cityName">--</h2>
+                    <p class="local-time" id="localTime">--</p>
+                </div>
+                <div class="weather-main">
+                    <div class="temperature-container">
+                        <span class="current-temp" id="currentTemp">--</span>
+                        <span class="temp-unit" id="tempUnit">°C</span>
+                    </div>
+                    <div class="weather-icon-container">
+                        <img id="weatherIcon" src="" alt="Weather icon" class="weather-icon-large">
+                    </div>
+                    <p class="weather-description" id="weatherDesc">--</p>
+                </div>
+                <div class="weather-details-grid">
+                    <div class="detail-item">
+                        <span class="detail-label">Feels like</span>
+                        <span class="detail-value" id="feelsLike">--</span>
+                    </div>
+                    <div class="detail-item">
+                        <span class="detail-label">Humidity</span>
+                        <span class="detail-value" id="humidity">--</span>
+                    </div>
+                    <div class="detail-item">
+                        <span class="detail-label">Wind</span>
+                        <span class="detail-value" id="windSpeed">--</span>
+                    </div>
+                    <div class="detail-item">
+                        <span class="detail-label">Pressure</span>
+                        <span class="detail-value" id="pressure">--</span>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Forecast -->
+            <section class="forecast-section" id="forecastSection">
+                <h3 class="section-title">5-Day Forecast</h3>
+                <div class="forecast-grid" id="forecastGrid">
+                    <!-- Forecast cards will be populated by JS -->
+                </div>
+            </section>
+        </main>
+
+        <!-- Unit Toggle -->
+        <div class="unit-toggle" id="unitToggle">
+            <button class="unit-btn active" data-unit="metric">°C</button>
+            <button class="unit-btn" data-unit="imperial">°F</button>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
